@@ -57,6 +57,9 @@ home:
   start:
     - {title: Read the syllabus, text: How the course runs, link: syllabus/COURSE_Syllabus.md}
     - {title: Start Week 1, text: Topic of Week 1, link: "weeks.html#w1"}
+  about:                       # optional full-width card above "How to use these materials" (html)
+    title: About the author
+    html: 'This open course was developed by <a href="https://example.com/">Dr. Your Name</a>. Questions and feedback are welcome; please feel free to contact Dr. Name at <a href="mailto:you@example.edu">you@example.edu</a>.'
   audience:
     - title: Students
       html: "Start with the syllabus. Each week, read the notes, then run the lab in Colab. The homework sets are for practice; solutions are not published."

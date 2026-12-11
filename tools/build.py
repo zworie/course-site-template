@@ -290,6 +290,10 @@ def build_index():
 
     labels = {p["id"]: p.get("label", "") for p in C.get("parts", [])}
     sections = []
+    if H.get("about"):         # one full-width card between the hero and "How to use these materials"
+        a = H["about"]
+        sections.append(f'<div class="audience about">\n  <article>\n    <h3>{esc(a["title"])}</h3>\n'
+                        f'    <p>{fill(a["html"])}</p>\n  </article>\n</div>')
     if H.get("audience"):
         cards = "\n".join(f'  <article>\n    <h3>{esc(a["title"])}</h3>\n    <p>{fill(a["html"])}</p>\n  </article>'
                           for a in H["audience"])
