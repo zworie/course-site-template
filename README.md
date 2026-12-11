@@ -45,17 +45,12 @@ and check the site before pushing. Never put course-specific text in the engine.
 
 `skill/SKILL.md` tells Claude Code how these sites are built and what the instructor prefers, so a
 new session needs one sentence ("Publish the ISYE 671 publish-material folder as a course site in
-repo ISYE671-Sp26"). Install it once on each computer:
+repo ISYE671-Sp26").
 
-```bash
-git clone git@github.com:zworie/course-site-template.git ~/.claude/course-site-template && mkdir -p ~/.claude/skills && ln -s ~/.claude/course-site-template/skill ~/.claude/skills/course-site
-```
-
-Update it later with:
-
-```bash
-git -C ~/.claude/course-site-template pull
-```
+The skill is uploaded to the instructor's claude.ai account, which syncs it to every computer where
+Claude is signed in; nothing is installed per computer. This file is the reference copy. To change the
+skill, edit `skill/SKILL.md` here, zip the folder as `course-site/SKILL.md`, and upload the zip again on
+claude.ai; restart the Claude app to pick it up.
 
 ## License
 
