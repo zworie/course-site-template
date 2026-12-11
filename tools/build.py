@@ -37,9 +37,9 @@ SITE = C["site"]
 SHORT = SITE["short"]
 
 # Anything whose file name matches this must never be published.
-# (Prep guides are allowed: "Midterm_Prep_Guide", "Final_Prep_Guide".)
+# (Prep and study guides are allowed: "Midterm_Prep_Guide", "Final_Study_Guide".)
 FORBIDDEN = re.compile(
-    r"solution|answer|instructor|[_-]key([_.-]|$)|(midterm|final)(?![_-]prep)", re.I)
+    r"solution|answer|instructor|[_-]key([_.-]|$)|(midterm|final)(?![_-](prep|study))", re.I)
 
 WEEKS = C.get("weeks") or []
 HOMEWORK = {str(h["n"]): h for h in (C.get("homework") or [])}
