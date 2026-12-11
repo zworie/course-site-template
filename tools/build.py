@@ -207,7 +207,8 @@ def render_doc(pandoc, md_path: Path):
         return f'href="{COLAB_URL}{target}" target="_blank" rel="noopener"'
     frag = re.sub(r'href="(?!https?:)([^"#]+\.ipynb)"', colab, frag)
     # Wide tables scroll inside their own box instead of the page.
-    frag = frag.replace("<table>", '<div class="table-scroll" tabindex="0"><table>').replace("</table>", "</table></div>")
+    # Pandoc writes <table style="width:100%;"> for tables with long rows, so match any attributes.
+    frag = re.sub(r"<table(\s[^>]*)?>", r'<div class="table-scroll" tabindex="0"><table\1>', frag).replace("</table>", "</table></div>")
     m = re.search(r"<h1[^>]*>(.*?)</h1>", frag, re.S)
     h1 = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else md_path.stem
     title = DOC_TITLES.get(md_rel, h1)
