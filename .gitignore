@@ -1,0 +1,19 @@
+# Safety net: instructor-only material must never be committed.
+*[Ss]olution*
+*[Aa]nswer*
+*[Ii]nstructor*
+*_[Kk]ey.*
+*_[Kk]ey_*
+*-[Kk]ey.*
+*[Mm]idterm_[Ee]xam*
+*[Ff]inal_[Ee]xam*
+*[Pp]ractice_[Mm]idterm*
+*[Pp]ractice_[Ff]inal*
+CLAUDE.md
+*build_plan*
+*design_plan*
+
+# Local build clutter
+__pycache__/
+.DS_Store
+~$*

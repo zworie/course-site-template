@@ -1,0 +1,118 @@
+# Course website configuration, read by tools/build.py.
+# Copy this file to course.yml at the repository root and replace every value.
+# A complete, working example: https://github.com/zworie/ISYE504-F26/blob/main/course.yml
+#
+# Paths are relative to the repository root. A link to a .md file becomes its .html page,
+# a link to an .ipynb file opens in Google Colab, anything else is linked as is.
+# Text fields marked "html" may contain inline HTML; {repo_url} and {branch} are filled in.
+# Quote any value that contains ": " (colon and space).
+
+repo: zworie/COURSE-REPO          # GitHub owner/name; also used for Colab links
+branch: main
+
+site:
+  title: Course Title Shown on the Home Page     # home page <title>
+  short: ISYE 000                                # header name; suffix of other page titles
+  logo: "000"                                    # text in the square header logo (keep it short)
+  tagline: Short subtitle for the header         # hidden on phones; omit to show none
+  description: "One sentence for search engines."
+  footer: NIU · Term Year · Dr. Ziteng Wang
+  content_license: {label: CC BY-NC-SA 4.0, page: LICENSE-CONTENT.md}
+  code_license: {label: MIT (code), file: LICENSE}
+
+# Top navigation, in order. index/weeks/homework/resources are generated hub pages;
+# a hub page whose section below is empty is skipped. Other entries point at Markdown files.
+nav:
+  - [Home, index.html]
+  - [Weeks, weeks.html]
+  - [Homework, homework.html]
+  - [Resources, resources.html]
+  - [Project, project/COURSE_Project_Requirements.md]
+  - [Syllabus, syllabus/COURSE_Syllabus.md]
+
+docs:
+  dirs: [syllabus, lectures, homework, handouts, exam-prep, project]   # every .md under these becomes a page
+  root: [REFERENCES.md, LICENSE-CONTENT.md]                            # plus these root files, if present
+  sections:            # top folder (or root file) -> nav label, for the back link and menu highlight
+    lectures: Weeks
+    homework: Homework
+    handouts: Resources
+    exam-prep: Resources
+    REFERENCES.md: Resources
+    project: Project
+    syllabus: Syllabus
+  titles:              # page titles for documents not named in the tables below
+    syllabus/COURSE_Syllabus.md: Syllabus
+    project/COURSE_Project_Requirements.md: Course project
+    LICENSE-CONTENT.md: Content license
+
+home:
+  kicker: Open course materials · Term Year
+  title_html: Course Title with an <span class="ac">Accent Phrase</span>
+  based_on: "Based on NIU course ISYE 000: Official Catalog Title, ..."
+  lede: One sentence on what students will be able to do.
+  buttons:
+    - {label: Explore the weeks, link: weeks.html, style: primary}
+    - {label: Syllabus, link: syllabus/COURSE_Syllabus.md, style: ghost}
+  start:
+    - {title: Read the syllabus, text: How the course runs, link: syllabus/COURSE_Syllabus.md}
+    - {title: Start Week 1, text: Topic of Week 1, link: "weeks.html#w1"}
+  audience:
+    - title: Students
+      html: "Start with the syllabus. Each week, read the notes, then run the lab in Colab. The homework sets are for practice; solutions are not published."
+    - title: Instructors
+      html: 'Reuse and adapt freely for noncommercial teaching under <a href="LICENSE-CONTENT.html">CC BY-NC-SA 4.0</a>. For homework keys, sample exams and keys, contact <a href="mailto:you@niu.edu">Dr. Your Name</a>.'
+  timeline_title: The semester at a glance
+  timeline:
+    - {part: p1}
+    - {milestone: Midterm, badge: "8", note: Weeks 1–7, link: "weeks.html#w8"}
+    - {part: p2}
+  tiles:
+    - {title: Weeks, text: Notes and Colab labs, link: weeks.html}
+    - {title: Homework, text: Practice sets, link: homework.html}
+    - {title: Resources, text: Guides and exam prep, link: resources.html}
+  fineprint:
+    - '<b>AI assistance.</b> Prepared by the instructor with Claude (Anthropic). The instructor is responsible for all content.'
+    - '<b>Files.</b> <a href="{repo_url}/archive/refs/heads/{branch}.zip">Download everything</a> or <a href="{repo_url}/issues">report an error</a>.'
+
+parts:                 # groups on the Weeks page, in order; a part without a label shows no heading
+  - {id: p1, label: Part 1 · First Theme}
+  - {id: exam}
+  - {id: p2, label: Part 2 · Second Theme}
+
+weeks_intro: Read the notes, then run the lab.
+
+# Item kinds (chip style): notes, slides, lab, data, reading, exercise, extra, prep.
+weeks:
+  - n: "1"
+    part: p1
+    title: Short week title
+    summary: One line on what this week covers.
+    items:
+      - [notes, Notes, lectures/Week01/COURSE_Wk01_Notes.md]
+      - [lab, Lab, lectures/Week01/COURSE_Wk01_Lab.ipynb]
+    hw: ["1"]
+  - n: "8"
+    part: exam
+    title: Midterm
+    summary: Covers Weeks 1–7. No new material.
+    items:
+      - [prep, Prep guide, exam-prep/COURSE_Midterm_Prep_Guide.md]
+    hw: []
+
+homework_intro: Practice sets. Solutions are not published.
+
+homework:
+  - {n: "1", topic: Topic of the set, week: Week 1, file: homework/COURSE_HW1.md, starter: homework/COURSE_HW1_Starter.ipynb, part: p1}
+
+resources_intro: Guides, practice and exam prep.
+
+resources:
+  - title: Get set up
+    intro: Nothing to install.
+    items:
+      - [Getting started with Google Colab, handouts/COURSE_Handout_Colab.md]
+  - title: References
+    intro: Every source cited in the materials.
+    items:
+      - [Consolidated references, REFERENCES.md]
